@@ -12,7 +12,7 @@ export const profile = {
     "M.Tech in Computer Science & Engineering and B.Tech in Petroleum Engineering at IIT (ISM) Dhanbad. Petrotechnical Intern at SLB, ISRO High Prep Challenge finalist, and Competitive Programmer with 1,050+ competitive programming problems solved.",
   email: "harshkumargupta2424@gmail.com",
   location: "Dhanbad, Jharkhand, India",
-  resumeFile: "/resume.pdf",
+  resumeFile: `${import.meta.env.BASE_URL || '/'}resume.pdf`,
 }
 
 // ---------- ABOUT SECTION ----------
