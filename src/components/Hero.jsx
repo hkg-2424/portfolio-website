@@ -17,7 +17,14 @@ export default function Hero() {
               GitHub ↗
             </a>
           )}
-          <a href={profile.resumeFile} download className="btn btn-outline" aria-label="Download resume PDF">
+          <a
+            href={profile.resumeFile}
+            download="Harshkumar_Gupta_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-outline"
+            aria-label="Download resume PDF"
+          >
             Download Resume ↓
           </a>
         </div>
