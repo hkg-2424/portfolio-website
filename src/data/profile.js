@@ -117,9 +117,9 @@ export const timeline = [
   {
     year: "Leadership & Extra-Curriculars",
     title: "Web Head & Club Member",
-    subtitle: "FIPI Student Chapter & Astronomy Club (ARKA), IIT(ISM) Dhanbad",
+    subtitle: "FIPI Student Chapter & Aeronautics and Space Technology   Club (ARKA), IIT(ISM) Dhanbad",
     description:
-      "Leading web development initiatives for FIPI Student Chapter and active member of Astronomy and Research Club (ARKA).",
+      "Leading web development initiatives for FIPI Student Chapter and active member of Aeronautics and Space Technology Club (ARKA).",
     type: "Leadership",
   },
 ]
