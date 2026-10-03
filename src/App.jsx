@@ -6,25 +6,39 @@ import Projects from './components/Projects.jsx'
 import Experience from './components/Experience.jsx'
 import CompetitiveProfiles from './components/CompetitiveProfiles.jsx'
 import Contact from './components/Contact.jsx'
+import BackToTop from './components/BackToTop.jsx'
+import ScrollBackdrop from './components/ScrollBackdrop.jsx'
 import useReveal from './hooks/useReveal.js'
+import useCodingStats from './hooks/useCodingStats.js'
 
 export default function App() {
   useReveal()
+  // One network call, shared by every section that shows CP numbers.
+  const cpProfiles = useCodingStats()
+
   return (
     <>
+      <ScrollBackdrop />
       <Navbar />
       <main>
-        <Hero />
-        <About />
+        <Hero cpProfiles={cpProfiles} />
+        <About cpProfiles={cpProfiles} />
         <Skills />
         <Projects />
         <Experience />
-        <CompetitiveProfiles />
+        <CompetitiveProfiles profiles={cpProfiles} />
         <Contact />
       </main>
+
       <footer className="footer">
-        <p>© {new Date().getFullYear()} Harshkumar Gupta. Built with React.</p>
+        <span>© {new Date().getFullYear()} Harshkumar Gupta</span>
+        <span className="footer-built">
+          Built with React, deployed on GitHub Pages
+          <span className="footer-heart">♥</span>
+        </span>
       </footer>
+
+      <BackToTop />
     </>
   )
 }

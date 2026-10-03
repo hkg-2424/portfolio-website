@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
-// Adds .visible to elements with .reveal when they scroll into view
+// Adds .visible to elements with .reveal / .stagger / .profile-card
+// when they scroll into view (drives reveal animations + rating bars)
 export default function useReveal() {
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -15,7 +16,9 @@ export default function useReveal() {
       { threshold: 0.1 }
     )
 
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
+    document
+      .querySelectorAll('.reveal, .stagger, .profile-card')
+      .forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [])
 }

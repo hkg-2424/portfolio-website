@@ -1,22 +1,41 @@
-import { profile, socials } from '../data/profile.js'
+import { profile, socials, contact, sectionMeta } from '../data/profile.js'
+import Icon from './Icons.jsx'
+
+const iconFor = { GitHub: 'github', LinkedIn: 'linkedin', Email: 'mail' }
 
 export default function Contact() {
+  const meta = sectionMeta.contact
+  const linkedin = socials.find((s) => s.platform === 'LinkedIn')
+
   return (
     <section id="contact" className="section contact-section reveal">
-      <h2 className="section-title">Get In Touch</h2>
-      <p className="contact-text">
-        I'm open to internships, collaborations and interesting conversations.
-        Feel free to reach out!
-      </p>
-      <a href={`mailto:${profile.email}`} className="btn btn-primary contact-btn">
-        Say Hello 👋
-      </a>
-      <p className="contact-email">{profile.email}</p>
-      <p className="contact-location">📍 {profile.location}</p>
+      <div className="section-head">
+        <p className="section-kicker">{meta.kicker}</p>
+        <h2 className="section-title">{meta.title}</h2>
+      </div>
+
+      <p className="contact-text">{contact.text}</p>
+
+      <div className="contact-actions">
+        {linkedin && (
+          <a href={linkedin.url} target="_blank" rel="noreferrer" className="btn btn-primary contact-btn">
+            <Icon name="linkedin" size={17} /> Message me on LinkedIn
+          </a>
+        )}
+        <a href={`mailto:${profile.email}`} className="btn btn-ghost contact-btn">
+          <Icon name="mail" size={17} /> Send an email
+        </a>
+      </div>
+
+      <p className="contact-location"><Icon name="pin" size={14} /> {profile.location}</p>
+
       <ul className="social-links">
         {socials.map((s) => (
           <li key={s.platform}>
-            <a href={s.url} target="_blank" rel="noreferrer">{s.platform}</a>
+            <a href={s.url} target="_blank" rel="noreferrer">
+              <Icon name={iconFor[s.platform] || 'arrowUpRight'} size={15} />
+              {s.platform}
+            </a>
           </li>
         ))}
       </ul>

@@ -2,65 +2,138 @@
 //  ⭐ EDIT THIS FILE to update your portfolio content ⭐
 //  Every section of the website reads its data from here.
 //  See CUSTOMIZING.md in the project root for full instructions.
+//
+//  MOST-USED SPOTS (search for these):
+//   1. `projects`       → add a new project object at the TOP of the array
+//   2. `codingProfiles` → update the saved CP numbers after every contest
+//   3. `timeline`       → add a new internship / achievement
+//   4. `profile`        → name, tagline, email, links
+//
+//  ⚡ `codingProfiles` is MERGED with live API data at runtime
+//  (Codeforces only — see src/lib/cpStats.js). The numbers you
+//  write below are the fallback that shows if the fetch fails.
 // ============================================================
 
 export const profile = {
   // ---------- BASICS ----------
   name: "Harshkumar Gupta",
-  tagline: "Software Engineer & M.Tech CSE Student at IIT (ISM) Dhanbad",
+  firstName: "Harshkumar",
+  tagline: "Competitive Programmer at IIT (ISM) Dhanbad",
+  heroIntro:
+    "Petrotechnical intern at SLB and ISRO Challenge finalist. I enjoy building things that scale — real-time web apps, data pipelines and developer tooling.",
   heroDescription:
-    "M.Tech in Computer Science & Engineering and B.Tech in Petroleum Engineering at IIT (ISM) Dhanbad. Petrotechnical Intern at SLB, ISRO High Prep Challenge finalist, and Competitive Programmer with 1,050+ competitive programming problems solved.",
+    "Competitive Programmer and student at IIT (ISM) Dhanbad. Petrotechnical Intern at SLB, ISRO Challenge finalist, and builder of real-time web platforms and data tools.",
   email: "harshkumargupta2424@gmail.com",
   location: "Dhanbad, Jharkhand, India",
   resumeFile: `${import.meta.env.BASE_URL || '/'}resume.pdf`,
+  availability: "Open to internships & collaborations",
 }
 
 // ---------- ABOUT SECTION ----------
+// The `{{totalSolved}}` token is replaced at runtime with the live
+// problems-solved count from `codingProfiles` (see About.jsx).
 export const about = {
   paragraphs: [
-    "Hi! I'm Harshkumar Gupta, a Master of Technology student in Computer Science and Engineering (GPA: 7.96/10.00) and Bachelor of Technology graduate in Petroleum Engineering (GPA: 8.27/10.00, Minor in Financial Management) from the Indian Institute of Technology (Indian School of Mines), Dhanbad.",
-    "I recently completed a Petrotechnical Internship at SLB (Schlumberger), Navi Mumbai, where I developed an automated SOP discovery platform that reduced document retrieval time by 95% (under 5 minutes) and cataloged metadata for 300+ tools and services across the A&I Hub. I am also deeply passionate about full-stack web development, scientific data processing (processed 7M+ Chandrayaan-2 CLASS XRF spectra for the ISRO Challenge at Inter IIT Tech Meet 13.0), and modern AI coding tools.",
-    "Active in competitive programming with 1,050+ total problems solved across LeetCode (Rating 1,755), CodeChef (Rating 1,577), and Codeforces (Pupil). I also serve as the Web Head for the FIPI Student Chapter and am a member of the Astronomy & Research Club (ARKA) at IIT (ISM) Dhanbad.",
+    "Hi! I'm Harshkumar Gupta, a student at IIT (ISM) Dhanbad, where I study Computer Science and Engineering. I did my Bachelor of Technology in Petroleum Engineering (Minor in Financial Management) from the same institute.",
+    "I recently completed a Petrotechnical Internship at SLB (Schlumberger), Navi Mumbai, where I built an automated SOP discovery platform that cut document retrieval time by 95% and catalogued metadata for 300+ tools and services across the A&I Hub. I am equally passionate about full-stack web development and scientific data processing — 7M+ Chandrayaan-2 CLASS XRF spectra were processed by our team for the ISRO Challenge at Inter IIT Tech Meet 13.0.",
+    "Competitive programming runs alongside all of it, with {{totalSolved}}+ problems solved across LeetCode, Codeforces and CodeChef. Outside of that I was the Web Head of the FIPI Student Chapter and a member of the Astronomy Club at IIT (ISM) Dhanbad.",
+  ],
+  // Small fact cards shown under the bio — edit freely.
+  highlights: [
+    { icon: "cap", label: "Student at IIT (ISM)", detail: "Computer Science & Engineering" },
+    { icon: "briefcase", label: "SLB Intern", detail: "Petrotechnical · Navi Mumbai" },
+    { icon: "rocket", label: "ISRO Challenge", detail: "Inter IIT Tech Meet 13.0" },
+    { icon: "code", label: "Competitive Programmer", detail: "LeetCode · Codeforces · CodeChef" },
   ],
 }
 
 // ---------- SKILLS ----------
+// `icon` must be a key from src/components/Icons.jsx.
+// `accent` picks the badge color theme.
 export const skillGroups = [
   {
+    icon: "code",
     title: "Programming Languages",
+    accent: "violet",
     skills: ["C", "C++", "Python", "JavaScript", "SQL"],
   },
   {
-    title: "Frameworks & Web Development",
+    icon: "globe",
+    title: "Frameworks & Web",
+    accent: "cyan",
     skills: ["React.js", "Node.js", "Express.js", "Tailwind CSS", "RESTful APIs", "HTML/CSS"],
   },
   {
-    title: "Data Science & Analysis",
-    skills: ["Pandas", "NumPy", "PyQGIS", "Astropy", "Power BI", "Excel"],
+    icon: "chart",
+    title: "Data Science & ML",
+    accent: "amber",
+    skills: ["Pandas", "NumPy", "scikit-learn", "TensorFlow", "PyQGIS", "Astropy", "Power BI"],
   },
   {
+    icon: "database",
     title: "Databases & Tools",
-    skills: ["MongoDB", "MySQL", "Git", "GitHub"],
+    accent: "emerald",
+    skills: ["MongoDB", "MySQL", "Git", "GitHub", "Postman"],
   },
   {
-    title: "AI Tools & Dev Environment",
+    icon: "sparkles",
+    title: "AI Dev Tools",
+    accent: "violet",
     skills: ["Antigravity", "Claude Code", "Codex", "Gemini-CLI", "OpenCode"],
   },
   {
+    icon: "brain",
     title: "Core CS Concepts",
-    skills: ["Data Structures & Algorithms", "OOP", "DBMS", "Optimization Theory", "Web Development"],
+    accent: "cyan",
+    skills: ["Data Structures & Algorithms", "OOP", "DBMS", "Web Development", "Optimization Theory"],
   },
 ]
 
+// ---------- SECTION HEADINGS ----------
+// Kicker = small label above each section title.
+export const sectionMeta = {
+  about: { kicker: "Background", title: "About Me" },
+  skills: { kicker: "Toolkit", title: "Skills" },
+  projects: { kicker: "Selected work", title: "Projects" },
+  experience: { kicker: "Journey", title: "Experience & Education" },
+  "coding-profiles": { kicker: "Competitive programming", title: "Platform Ratings" },
+  contact: { kicker: "Contact", title: "Let's Build Something" },
+}
+
 // ---------- PROJECTS ----------
+// Cards are numbered automatically in the order they appear here.
+// Leave `github` / `live` as "" when there is no link (e.g. internal work).
+// ➕ To add a project: copy a block, paste it at the TOP of this array, edit.
 export const projects = [
   {
-    title: "Inter IIT Tech Meet 13.0 (ISRO Challenge)",
+    title: "Automated SOP Discovery Platform",
+    subtitle: "Petrotechnical Internship — SLB (Schlumberger)",
     description:
-      "Processed 7M+ Chandrayaan-2 CLASS XRF spectra (2019–2024) to estimate lunar surface elemental distributions. Filtered solar-activity & background-affected data across overlapping lunar coordinates to generate elemental-abundance maps & density visualizations.",
+      "Internal platform that makes thousands of standard operating procedures searchable in one place. Cut document retrieval time by 95% (under 5 minutes) and catalogued metadata for 300+ tools and services across the A&I Hub.",
+    tech: ["Python", "Power BI", "Excel", "Data Analysis"],
+    github: "",
+    live: "",
+    year: "May — Jun 2026",
+    note: "Internal SLB project — details available on request",
+  },
+  {
+    title: "SyncWave — Listen Together, In Sync",
+    description:
+      "Real-time app for listening to the same audio together in near-perfect sync. A server-authoritative timeline runs on Cloudflare Workers and Durable Objects (SQLite + WebSocket Hibernation), with NTP-style clock offset estimation and multi-tier drift correction. Audio files are transferred peer-to-peer over WebRTC DataChannels in 64 KB chunks with SHA-256 verification, so the media never touches the server.",
+    tech: ["React.js", "Node.js", "WebRTC", "Cloudflare Workers", "Durable Objects", "WebSockets"],
+    github: "https://github.com/hkg-2424/SyncWave",
+    live: "https://syncwave.syncwave.workers.dev/",
+    year: "2026",
+  },
+  {
+    title: "Inter IIT Tech Meet 13.0 — ISRO Challenge",
+    subtitle: "Lunar Mapping Challenge",
+    description:
+      "Processed 7M+ Chandrayaan-2 CLASS XRF spectra (2019–2024) to estimate lunar surface elemental distributions. Filtered solar-activity and background-affected data across overlapping lunar coordinates to generate elemental-abundance maps and density visualizations.",
     tech: ["Python", "Pandas", "NumPy", "PyQGIS", "Astropy"],
     github: "https://github.com/hkg-2424/Lunar-Mapping-Challenge-ISRO-Team-53",
     live: "",
+    year: "Dec 2024",
   },
   {
     title: "Full-Stack Todo Application",
@@ -69,41 +142,35 @@ export const projects = [
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "REST API"],
     github: "https://github.com/hkg-2424/todo-app",
     live: "https://todo-app-client-985t.onrender.com/",
-  },
-  {
-    title: "Automated SOP Discovery Platform (SLB Internship)",
-    description:
-      "Built an internal automated SOP discovery platform for SLB (Schlumberger) Navi Mumbai, reducing retrieval time by 95% (under 5 mins) and organizing metadata for 300+ tools & services across the A&I Hub.",
-    tech: ["Python", "Power BI", "Excel", "SLB Intranet"],
-    github: "",
-    live: "",
+    year: "Aug 2026",
   },
 ]
 
 // ---------- EXPERIENCE / EDUCATION TIMELINE ----------
+// `type` controls the badge color: Experience | Education | Achievement | Leadership
 export const timeline = [
+  {
+    year: "Expected May 2027",
+    title: "Master of Technology (M.Tech) in Computer Science & Engineering",
+    subtitle: "IIT (ISM) Dhanbad · CGPA 7.96 / 10.00",
+    description:
+      "Advanced coursework in algorithms, software engineering and systems, alongside research work in data processing and machine learning.",
+    type: "Education",
+  },
   {
     year: "May 2026 — June 2026",
     title: "Petrotechnical Intern",
     subtitle: "SLB (Schlumberger) — Navi Mumbai",
     description:
-      "Developed an automated SOP discovery platform reducing document search time by 95%. Cataloged metadata for 300+ tools and services across the A&I Hub.",
+      "Developed an automated SOP discovery platform reducing document search time by 95% (under 5 minutes). Catalogued metadata for 300+ tools and services across the A&I Hub.",
     type: "Experience",
-  },
-  {
-    year: "Expected May 2027",
-    title: "Master of Technology (M.Tech) in Computer Science & Engineering",
-    subtitle: "IIT (ISM) Dhanbad (GPA: 7.96 / 10.00)",
-    description:
-      "Specializing in Computer Science and Engineering with advanced coursework in algorithms, software engineering, and systems.",
-    type: "Education",
   },
   {
     year: "May 2026",
     title: "Bachelor of Technology (B.Tech) in Petroleum Engineering",
-    subtitle: "IIT (ISM) Dhanbad (GPA: 8.27 / 10.00)",
+    subtitle: "IIT (ISM) Dhanbad",
     description:
-      "Completed degree with a Minor in Financial Management. Active leadership role as Web Head of FIPI Student Chapter.",
+      "Completed degree with a Minor in Financial Management. Served as Web Head of the FIPI Student Chapter.",
     type: "Education",
   },
   {
@@ -111,50 +178,96 @@ export const timeline = [
     title: "Inter IIT Tech Meet 13.0 — ISRO High Prep Challenge",
     subtitle: "Participant & Researcher",
     description:
-      "Analyzed lunar XRF spectra from Chandrayaan-2 CLASS sensor and produced spatial elemental abundance maps.",
+      "Analyzed 7M+ lunar XRF spectra from the Chandrayaan-2 CLASS sensor and produced spatial elemental abundance maps for the Lunar Mapping Challenge.",
     type: "Achievement",
   },
   {
-    year: "Leadership & Extra-Curriculars",
-    title: "Web Head & Club Member",
-    subtitle: "FIPI Student Chapter & Aeronautics and Space Technology   Club (ARKA), IIT(ISM) Dhanbad",
+    year: "Campus tenure",
+    title: "Web Head, FIPI Student Chapter",
+    subtitle: "FIPI Student Chapter & Astronomy Club, IIT (ISM) Dhanbad",
     description:
-      "Leading web development initiatives for FIPI Student Chapter and active member of Aeronautics and Space Technology Club (ARKA).",
+      "Ran the chapter's web presence and development work, and was a member of the Astronomy Club.",
     type: "Leadership",
   },
 ]
 
 // ---------- COMPETITIVE CODING PROFILES ----------
+// ⚡ These numbers are the OFFLINE FALLBACK. At runtime the site
+// tries the platform API first (Codeforces only, see src/lib/cpStats.js)
+// and swaps in live values when the fetch succeeds.
+//
+//   key        → which fetcher to use ("codeforces" …)
+//   handle     → username on that platform
+//   peakRating → HIGHEST rating ever reached (never the current one)
+//   peakRank   → best (lowest) rank achieved, or null to hide ranks
+//   solved     → problems solved; Codeforces is counted exactly
+//   barScale   → rating that fills the progress bar (max ~2000)
+//
+// 🛑 If you ever set a rank here, make sure it is your BEST one.
 export const codingProfiles = [
   {
+    key: "leetcode",
     platform: "LeetCode",
     icon: "LC",
-    handle: "Rating: 1,755 (Rank 3,154)",
-    stat: "600+ Problems Solved",
+    handle: "explorer2424",
+    peakRating: 1800,
+    peakRank: null,
+    solved: 600,
+    barScale: 2000,
     url: "https://leetcode.com/u/explorer2424/",
   },
   {
+    key: "codeforces",
     platform: "Codeforces",
     icon: "CF",
-    handle: "Pupil (Rank 1028 Div. 4)",
-    stat: "200+ Problems Solved",
+    handle: "explorer2424",
+    peakRating: 1253,
+    peakRank: "pupil",
+    solved: 200,
+    barScale: 1500,
     url: "https://codeforces.com/profile/explorer2424",
   },
   {
+    key: "codechef",
     platform: "CodeChef",
     icon: "CC",
-    handle: "Rating: 1,577 (Global Rank 179)",
-    stat: "250+ Problems Solved",
+    handle: "hkg_2424",
+    peakRating: 1577,
+    peakRank: null,
+    solved: 250,
+    barScale: 2000,
     url: "https://www.codechef.com/users/hkg_2424",
   },
 ]
 
+// ---------- SCROLL BACKDROP ----------
+// One fixed background "scene" per section. As you scroll, the two
+// scenes nearest the viewport cross-fade (opacity only, no movement)
+// so the background reads like a video. Order must match the order
+// the sections appear in the page.
+export const backdropScenes = [
+  { id: "home", theme: "scene-home" },
+  { id: "about", theme: "scene-about" },
+  { id: "skills", theme: "scene-skills" },
+  { id: "projects", theme: "scene-projects" },
+  { id: "experience", theme: "scene-experience" },
+  { id: "coding-profiles", theme: "scene-coding" },
+  { id: "contact", theme: "scene-contact" },
+]
+
 // ---------- SOCIAL LINKS ----------
+// Order matters: the first entry becomes the primary button in
+// the Contact section.
 export const socials = [
-  { platform: "GitHub", url: "https://github.com/hkg-2424" },
   { platform: "LinkedIn", url: "https://www.linkedin.com/in/harshkumar-gupta-98b452250/" },
+  { platform: "GitHub", url: "https://github.com/hkg-2424" },
   { platform: "Email", url: "mailto:harshkumargupta2424@gmail.com" },
 ]
+
+// ---------- CONTACT COPY ----------
+export const contact = {
+  text: "I'm currently open to software internships, full-stack collaboration, and machine learning / AI roles. The fastest way to reach me is LinkedIn.",
+}
 
 // ---------- NAVBAR LINKS ----------
 export const navLinks = [
@@ -165,5 +278,3 @@ export const navLinks = [
   { label: "Coding Profiles", href: "#coding-profiles" },
   { label: "Contact", href: "#contact" },
 ]
-
-
