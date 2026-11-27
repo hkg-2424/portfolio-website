@@ -15,15 +15,30 @@ export default function Projects() {
         {projects.map((p, i) => (
           <article key={p.title} className="card project-card">
             <div className="project-top">
-              <span className="project-num">{String(i + 1).padStart(2, '0')}</span>
+              <div className="project-meta-left">
+                <span className="project-num">{String(i + 1).padStart(2, '0')}</span>
+                {p.badge && <span className="project-badge">{p.badge}</span>}
+              </div>
               <div className="project-links">
                 {p.github && (
-                  <a href={p.github} target="_blank" rel="noreferrer" className="icon-link" aria-label={`${p.title} — source code`}>
+                  <a
+                    href={p.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="icon-link"
+                    aria-label={`${p.title} — source code`}
+                  >
                     <Icon name="github" size={17} />
                   </a>
                 )}
                 {p.live && (
-                  <a href={p.live} target="_blank" rel="noreferrer" className="icon-link" aria-label={`${p.title} — live demo`}>
+                  <a
+                    href={p.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="icon-link"
+                    aria-label={`${p.title} — live demo`}
+                  >
                     <Icon name="arrowUpRight" size={17} />
                   </a>
                 )}
@@ -42,7 +57,9 @@ export default function Projects() {
             )}
 
             <ul className="tech-tags">
-              {p.tech.map((t) => <li key={t}>{t}</li>)}
+              {p.tech.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
             </ul>
           </article>
         ))}

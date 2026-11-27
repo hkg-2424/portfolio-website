@@ -99,6 +99,13 @@ styleguide/
 .nuxt
 .output
 
+# Agent and temporary tooling files
+.agents/
+.agent/
+skills-lock.json
+.freebuff/
+
+
 # Vite build output
 dist/
 

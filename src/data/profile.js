@@ -1,55 +1,69 @@
 // ============================================================
-//  ⭐ EDIT THIS FILE to update your portfolio content ⭐
-//  Every section of the website reads its data from here.
-//  See CUSTOMIZING.md in the project root for full instructions.
-//
-//  MOST-USED SPOTS (search for these):
-//   1. `projects`       → add a new project object at the TOP of the array
-//   2. `codingProfiles` → update the saved CP numbers after every contest
-//   3. `timeline`       → add a new internship / achievement
-//   4. `profile`        → name, tagline, email, links
-//
-//  ⚡ `codingProfiles` is MERGED with live API data at runtime
-//  (Codeforces only — see src/lib/cpStats.js). The numbers you
-//  write below are the fallback that shows if the fetch fails.
+//  ⭐ PORTFOLIO DATA SOURCE — Harshkumar Gupta ⭐
+//  Updated with latest resume details (Dual Degree M.Tech CSE &
+//  B.Tech Petroleum Engg, SLB Internship, VLM Thesis, SyncWave,
+//  ISRO Challenge, LeetCode 1856 / 1,250+ solved).
 // ============================================================
 
 export const profile = {
   // ---------- BASICS ----------
   name: "Harshkumar Gupta",
   firstName: "Harshkumar",
-  tagline: "Competitive Programmer at IIT (ISM) Dhanbad",
+  tagline: "Dual Degree M.Tech CSE & B.Tech at IIT (ISM) Dhanbad",
   heroIntro:
-    "Petrotechnical intern at SLB and ISRO Challenge finalist. I enjoy building things that scale — real-time web apps, data pipelines and developer tooling.",
+    "Petrotechnical Intern at SLB (Schlumberger), ISRO Challenge finalist, and M.Tech CSE researcher in Vision-Language Models at IIT (ISM) Dhanbad. Builder of real-time systems, scientific data pipelines, and scalable algorithms.",
   heroDescription:
-    "Competitive Programmer and student at IIT (ISM) Dhanbad. Petrotechnical Intern at SLB, ISRO Challenge finalist, and builder of real-time web platforms and data tools.",
+    "Dual degree M.Tech CSE & B.Tech student at IIT (ISM) Dhanbad. Petrotechnical Intern at SLB, ISRO Challenge finalist, and competitive programmer with 1,250+ problems solved across LeetCode (1,856 peak), Codeforces, and CodeChef.",
   email: "harshkumargupta2424@gmail.com",
+  phone: "+91-9892718815",
+  admNo: "22JE0399",
   location: "Dhanbad, Jharkhand, India",
-  resumeFile: `${import.meta.env.BASE_URL || '/'}resume.pdf`,
+  resumeFile: `${import.meta.env.BASE_URL || '/'}Harshkumar_Gupta_Resume.pdf`,
   availability: "Open to internships & collaborations",
 }
 
 // ---------- ABOUT SECTION ----------
-// The `{{totalSolved}}` token is replaced at runtime with the live
-// problems-solved count from `codingProfiles` (see About.jsx).
 export const about = {
   paragraphs: [
-    "Hi! I'm Harshkumar Gupta, a student at IIT (ISM) Dhanbad, where I study Computer Science and Engineering. I did my Bachelor of Technology in Petroleum Engineering (Minor in Financial Management) from the same institute.",
-    "I recently completed a Petrotechnical Internship at SLB (Schlumberger), Navi Mumbai, where I built an automated SOP discovery platform that cut document retrieval time by 95% and catalogued metadata for 300+ tools and services across the A&I Hub. I am equally passionate about full-stack web development and scientific data processing — 7M+ Chandrayaan-2 CLASS XRF spectra were processed by our team for the ISRO Challenge at Inter IIT Tech Meet 13.0.",
-    "Competitive programming runs alongside all of it, with {{totalSolved}}+ problems solved across LeetCode, Codeforces and CodeChef. Outside of that I was the Web Head of the FIPI Student Chapter and a member of the Astronomy Club at IIT (ISM) Dhanbad.",
+    "Hi! I'm Harshkumar Gupta, a Dual Degree student at Indian Institute of Technology (Indian School of Mines) Dhanbad, pursuing an M.Tech in Computer Science & Engineering (7.96/10) and B.Tech in Petroleum Engineering (8.27/10) with a Minor in Financial Management.",
+    "During my Petrotechnical Internship at SLB (Schlumberger), Navi Mumbai, I engineered an automated SOP discovery platform and catalogued metadata for 300+ tools and services across the A&I Hub, slashing document retrieval time by 95% (to under 5 minutes). For my M.Tech thesis, I am developing a Vision-Language Model (VLM) pipeline for handwritten and printed medical prescription extraction and structured dosage parsing.",
+    "I thrive at the intersection of systems, data, and competitive problem solving. My team processed 7M+ Chandrayaan-2 CLASS XRF spectra for the ISRO Challenge at Inter IIT Tech Meet 13.0, and I've solved {{totalSolved}}+ algorithmic problems across LeetCode (1,856 peak rating), Codeforces (Pupil), and CodeChef (1,577).",
   ],
-  // Small fact cards shown under the bio — edit freely.
   highlights: [
-    { icon: "cap", label: "Student at IIT (ISM)", detail: "Computer Science & Engineering" },
-    { icon: "briefcase", label: "SLB Intern", detail: "Petrotechnical · Navi Mumbai" },
-    { icon: "rocket", label: "ISRO Challenge", detail: "Inter IIT Tech Meet 13.0" },
-    { icon: "code", label: "Competitive Programmer", detail: "LeetCode · Codeforces · CodeChef" },
+    {
+      icon: "cap",
+      label: "Dual Degree · IIT (ISM) Dhanbad",
+      detail: "M.Tech CSE (7.96) & B.Tech (8.27)",
+    },
+    {
+      icon: "briefcase",
+      label: "SLB Petrotechnical Intern",
+      detail: "A&I Hub SOP Discovery · 95% Faster",
+    },
+    {
+      icon: "sparkles",
+      label: "M.Tech Thesis Research",
+      detail: "VLM Prescription Extraction & OCR",
+    },
+    {
+      icon: "rocket",
+      label: "ISRO Challenge Finalist",
+      detail: "Inter IIT Tech Meet 13.0 · 7M+ Spectra",
+    },
+    {
+      icon: "code",
+      label: "Competitive Programmer",
+      detail: "1,250+ Solved · LeetCode 1,856 (Top 3%)",
+    },
+    {
+      icon: "globe",
+      label: "Leadership & Community",
+      detail: "Web Head FIPI & Member ASTC Club",
+    },
   ],
 }
 
 // ---------- SKILLS ----------
-// `icon` must be a key from src/components/Icons.jsx.
-// `accent` picks the badge color theme.
 export const skillGroups = [
   {
     icon: "code",
@@ -59,86 +73,109 @@ export const skillGroups = [
   },
   {
     icon: "globe",
-    title: "Frameworks & Web",
+    title: "Libraries & Frameworks",
     accent: "cyan",
-    skills: ["React.js", "Node.js", "Express.js", "Tailwind CSS", "RESTful APIs", "HTML/CSS"],
-  },
-  {
-    icon: "chart",
-    title: "Data Science & ML",
-    accent: "amber",
-    skills: ["Pandas", "NumPy", "scikit-learn", "TensorFlow", "PyQGIS", "Astropy", "Power BI"],
+    skills: ["React.js", "Node.js", "Express.js", "Pandas", "NumPy", "Tailwind CSS"],
   },
   {
     icon: "database",
-    title: "Databases & Tools",
+    title: "Databases & DevOps",
     accent: "emerald",
-    skills: ["MongoDB", "MySQL", "Git", "GitHub", "Postman"],
+    skills: ["PostgreSQL", "MongoDB", "Docker", "Git", "Cloudflare Workers"],
+  },
+  {
+    icon: "brain",
+    title: "Concepts & AI",
+    accent: "amber",
+    skills: [
+      "Machine Learning",
+      "Vision-Language Models (VLMs)",
+      "RAG",
+      "LLM Integration",
+      "REST APIs",
+      "Data Structures & Algorithms",
+      "OOP & DBMS",
+    ],
   },
   {
     icon: "sparkles",
     title: "AI Dev Tools",
     accent: "violet",
-    skills: ["Antigravity", "Claude Code", "Codex", "Gemini-CLI", "OpenCode"],
+    skills: ["Claude Code", "Gemini-CLI", "Codex", "OpenCode", "Antigravity"],
   },
   {
-    icon: "brain",
-    title: "Core CS Concepts",
+    icon: "chart",
+    title: "Scientific & Analytics Tools",
     accent: "cyan",
-    skills: ["Data Structures & Algorithms", "OOP", "DBMS", "Web Development", "Optimization Theory"],
+    skills: ["PyQGIS", "Astropy", "Power BI", "Excel", "WebRTC"],
   },
 ]
 
 // ---------- SECTION HEADINGS ----------
-// Kicker = small label above each section title.
 export const sectionMeta = {
-  about: { kicker: "Background", title: "About Me" },
-  skills: { kicker: "Toolkit", title: "Skills" },
-  projects: { kicker: "Selected work", title: "Projects" },
-  experience: { kicker: "Journey", title: "Experience & Education" },
-  "coding-profiles": { kicker: "Competitive programming", title: "Platform Ratings" },
-  contact: { kicker: "Contact", title: "Let's Build Something" },
+  about: { kicker: "Background & Research", title: "About Me" },
+  skills: { kicker: "Technical Arsenal", title: "Skills & Technologies" },
+  projects: { kicker: "Selected Work & Systems", title: "Featured Projects" },
+  experience: { kicker: "Journey & Milestones", title: "Experience & Education" },
+  achievements: { kicker: "Recognitions & Ratings", title: "Honors & Achievements" },
+  "coding-profiles": { kicker: "Competitive Programming", title: "Coding Ratings & Stats" },
+  contact: { kicker: "Get in Touch", title: "Let's Build Something" },
 }
 
 // ---------- PROJECTS ----------
-// Cards are numbered automatically in the order they appear here.
-// Leave `github` / `live` as "" when there is no link (e.g. internal work).
-// ➕ To add a project: copy a block, paste it at the TOP of this array, edit.
 export const projects = [
   {
-    title: "Automated SOP Discovery Platform",
-    subtitle: "Petrotechnical Internship — SLB (Schlumberger)",
+    title: "Medical Prescription Extraction",
+    subtitle: "M.Tech Thesis Research · IIT (ISM) Dhanbad",
+    badge: "Thesis Research",
     description:
-      "Internal platform that makes thousands of standard operating procedures searchable in one place. Cut document retrieval time by 95% (under 5 minutes) and catalogued metadata for 300+ tools and services across the A&I Hub.",
-    tech: ["Python", "Power BI", "Excel", "Data Analysis"],
+      "Developing an end-to-end Vision-Language Model (VLM) pipeline to parse complex handwritten and printed medical prescriptions. Extracts structured dosage entities, administration schedules, and accurately maps prescribed medicines into standard medical ontologies.",
+    tech: ["Python", "Vision-Language Models (VLMs)", "OCR", "Deep Learning", "NLP"],
     github: "",
     live: "",
-    year: "May — Jun 2026",
-    note: "Internal SLB project — details available on request",
+    year: "Aug 2026 — Present",
+    note: "Ongoing M.Tech Thesis research",
   },
   {
     title: "SyncWave — Listen Together, In Sync",
+    subtitle: "Distributed Audio Synchronization Platform",
+    badge: "Real-Time System",
     description:
-      "Real-time app for listening to the same audio together in near-perfect sync. A server-authoritative timeline runs on Cloudflare Workers and Durable Objects (SQLite + WebSocket Hibernation), with NTP-style clock offset estimation and multi-tier drift correction. Audio files are transferred peer-to-peer over WebRTC DataChannels in 64 KB chunks with SHA-256 verification, so the media never touches the server.",
-    tech: ["React.js", "Node.js", "WebRTC", "Cloudflare Workers", "Durable Objects", "WebSockets"],
+      "Real-time music synchronization platform enabling multiple users to control shared audio playback across devices with sub-100ms synchronization. Built server-authoritative playback using WebSockets, Cloudflare Durable Objects (SQLite + WebSocket hibernation), and clock drift estimation, while streaming audio peer-to-peer over WebRTC DataChannels.",
+    tech: ["React.js", "WebRTC", "Cloudflare Workers", "Durable Objects", "WebSockets"],
     github: "https://github.com/hkg-2424/SyncWave",
     live: "https://syncwave.syncwave.workers.dev/",
-    year: "2026",
+    year: "Sep 2026",
   },
   {
     title: "Inter IIT Tech Meet 13.0 — ISRO Challenge",
-    subtitle: "Lunar Mapping Challenge",
+    subtitle: "Lunar Mapping Challenge · Chandrayaan-2 CLASS Sensor",
+    badge: "ISRO Finalist",
     description:
-      "Processed 7M+ Chandrayaan-2 CLASS XRF spectra (2019–2024) to estimate lunar surface elemental distributions. Filtered solar-activity and background-affected data across overlapping lunar coordinates to generate elemental-abundance maps and density visualizations.",
+      "Analyzed 7M+ Chandrayaan-2 CLASS XRF spectra (2019–2024) to estimate elemental distributions across the lunar surface. Filtered solar-activity and background-affected observations across overlapping lunar coordinates, generating elemental-abundance maps and spatial density visualizations.",
     tech: ["Python", "Pandas", "NumPy", "PyQGIS", "Astropy"],
     github: "https://github.com/hkg-2424/Lunar-Mapping-Challenge-ISRO-Team-53",
     live: "",
     year: "Dec 2024",
   },
   {
-    title: "Full-Stack Todo Application",
+    title: "Automated SOP Discovery Platform",
+    subtitle: "Petrotechnical Internship — SLB (Schlumberger)",
+    badge: "Enterprise Platform",
     description:
-      "Developed and deployed a responsive full-stack task management application with secure user authentication, persistent RESTful APIs, and a clean React.js frontend interface.",
+      "Engineered an automated SOP discovery platform and catalogued structured metadata for 300+ tools and services across the SLB A&I Hub. Slashed document retrieval time by 95% (down to under 5 minutes), streamlining daily engineering workflows across teams.",
+    tech: ["Python", "Power BI", "Excel", "Data Architecture"],
+    github: "",
+    live: "",
+    year: "May — Jun 2026",
+    note: "Internal platform built at SLB Navi Mumbai",
+  },
+  {
+    title: "Full-Stack Task Management Platform",
+    subtitle: "Authenticated Productivity Application",
+    badge: "Full-Stack Web",
+    description:
+      "Designed and deployed a responsive task management platform with secure JWT authentication, persistent RESTful CRUD APIs, stateful filtering, and a sleek React.js interface.",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "REST API"],
     github: "https://github.com/hkg-2424/todo-app",
     live: "https://todo-app-client-985t.onrender.com/",
@@ -147,74 +184,98 @@ export const projects = [
 ]
 
 // ---------- EXPERIENCE / EDUCATION TIMELINE ----------
-// `type` controls the badge color: Experience | Education | Achievement | Leadership
 export const timeline = [
   {
-    year: "Expected May 2027",
-    title: "Master of Technology (M.Tech) in Computer Science & Engineering",
-    subtitle: "IIT (ISM) Dhanbad · CGPA 7.96 / 10.00",
+    year: "Aug 2026 — Present",
+    title: "M.Tech Thesis: Medical Prescription Extraction",
+    subtitle: "IIT (ISM) Dhanbad · Research",
     description:
-      "Advanced coursework in algorithms, software engineering and systems, alongside research work in data processing and machine learning.",
-    type: "Education",
+      "Developing a Vision-Language Model (VLM) pipeline for handwriting recognition, medicine identification, and dosage parsing from medical prescriptions.",
+    type: "Research",
   },
   {
     year: "May 2026 — June 2026",
     title: "Petrotechnical Intern",
     subtitle: "SLB (Schlumberger) — Navi Mumbai",
     description:
-      "Developed an automated SOP discovery platform reducing document search time by 95% (under 5 minutes). Catalogued metadata for 300+ tools and services across the A&I Hub.",
+      "Engineered an automated SOP discovery platform and structured metadata for 300+ tools and services across the A&I Hub, reducing search time by 95% (to under 5 minutes).",
     type: "Experience",
   },
   {
-    year: "May 2026",
-    title: "Bachelor of Technology (B.Tech) in Petroleum Engineering",
-    subtitle: "IIT (ISM) Dhanbad",
+    year: "2022 — Expected May 2027",
+    title: "Dual Degree: M.Tech (CSE) & B.Tech (Petroleum)",
+    subtitle: "IIT (ISM) Dhanbad · M.Tech CGPA 7.96 / B.Tech CGPA 8.27",
     description:
-      "Completed degree with a Minor in Financial Management. Served as Web Head of the FIPI Student Chapter.",
+      "Dual Degree program with Computer Science & Engineering (Algorithms, ML, Systems) and Petroleum Engineering, plus a Minor in Financial Management.",
     type: "Education",
   },
   {
-    year: "Dec 2024",
-    title: "Inter IIT Tech Meet 13.0 — ISRO High Prep Challenge",
-    subtitle: "Participant & Researcher",
+    year: "Jan 2026",
+    title: "Supervised Machine Learning: Regression and Classification",
+    subtitle: "DeepLearning.AI & Stanford Online (Coursera)",
     description:
-      "Analyzed 7M+ lunar XRF spectra from the Chandrayaan-2 CLASS sensor and produced spatial elemental abundance maps for the Lunar Mapping Challenge.",
+      "Rigorous certification covering linear/logistic regression, cost functions, gradient descent, regularization, neural networks, and model evaluation metrics.",
+    type: "Certification",
+  },
+  {
+    year: "Dec 2024",
+    title: "Inter IIT Tech Meet 13.0 — ISRO High Prep Problem Statement",
+    subtitle: "ISRO Lunar Mapping Challenge",
+    description:
+      "Represented IIT (ISM) Dhanbad. Filtered and calibrated 7M+ Chandrayaan-2 CLASS XRF spectral readings to generate elemental spatial abundance maps.",
     type: "Achievement",
   },
   {
-    year: "Campus tenure",
-    title: "Web Head, FIPI Student Chapter",
-    subtitle: "FIPI Student Chapter & Astronomy Club, IIT (ISM) Dhanbad",
+    year: "Tenure",
+    title: "Web Head & Leadership Engagements",
+    subtitle: "FIPI Student Chapter & ASTC Club, IIT (ISM) Dhanbad",
     description:
-      "Ran the chapter's web presence and development work, and was a member of the Astronomy Club.",
+      "Led web engineering initiatives for the Federation of Indian Petroleum Industry (FIPI) Student Chapter and active member of Aeronautics and Space Technology Club (ASTC).",
     type: "Leadership",
   },
 ]
 
+// ---------- ACHIEVEMENTS & HONORS ----------
+export const achievements = [
+  {
+    title: "Supervised Machine Learning Certification",
+    issuer: "Stanford Online & DeepLearning.AI",
+    date: "Jan 2026",
+    detail: "Mastered linear/logistic regression, gradient descent, regularized loss, and model evaluation techniques.",
+    badge: "Stanford / DeepLearning.AI",
+    icon: "cert",
+  },
+  {
+    title: "ISRO High Prep Challenge Finalist",
+    issuer: "Inter IIT Tech Meet 13.0",
+    date: "Dec 2024",
+    detail: "Processed 7M+ Chandrayaan-2 CLASS XRF spectra to produce lunar surface elemental abundance density maps.",
+    badge: "ISRO Challenge",
+    icon: "rocket",
+  },
+  {
+    title: "Competitive Programming Excellence",
+    issuer: "LeetCode · Codeforces · CodeChef",
+    date: "Ongoing",
+    detail: "Rank 388 in LeetCode Weekly 462 (Peak 1,856), Codeforces Pupil (Rank 1,028 in Rd 1090 Div 4), CodeChef 1,577 (Global Rank 179).",
+    badge: "Top 3% Globally",
+    icon: "award",
+  },
+]
+
 // ---------- COMPETITIVE CODING PROFILES ----------
-// ⚡ These numbers are the OFFLINE FALLBACK. At runtime the site
-// tries the platform API first (Codeforces only, see src/lib/cpStats.js)
-// and swaps in live values when the fetch succeeds.
-//
-//   key        → which fetcher to use ("codeforces" …)
-//   handle     → username on that platform
-//   peakRating → HIGHEST rating ever reached (never the current one)
-//   peakRank   → best (lowest) rank achieved, or null to hide ranks
-//   solved     → problems solved; Codeforces is counted exactly
-//   barScale   → rating that fills the progress bar (max ~2000)
-//
-// 🛑 If you ever set a rank here, make sure it is your BEST one.
 export const codingProfiles = [
   {
     key: "leetcode",
     platform: "LeetCode",
     icon: "LC",
     handle: "explorer2424",
-    peakRating: 1800,
-    peakRank: null,
-    solved: 600,
+    peakRating: 1856,
+    peakRank: "Rank 388 (Contest 462)",
+    solved: 800,
     barScale: 2000,
     url: "https://leetcode.com/u/explorer2424/",
+    badge: "Top 3% / Rating 1,856",
   },
   {
     key: "codeforces",
@@ -222,10 +283,11 @@ export const codingProfiles = [
     icon: "CF",
     handle: "explorer2424",
     peakRating: 1253,
-    peakRank: "pupil",
+    peakRank: "pupil (Rank 1,028)",
     solved: 200,
     barScale: 1500,
     url: "https://codeforces.com/profile/explorer2424",
+    badge: "Pupil / Div. 4 Rank 1,028",
   },
   {
     key: "codechef",
@@ -233,31 +295,27 @@ export const codingProfiles = [
     icon: "CC",
     handle: "hkg_2424",
     peakRating: 1577,
-    peakRank: null,
+    peakRank: "Global Rank 179 (Starters 145)",
     solved: 250,
     barScale: 2000,
     url: "https://www.codechef.com/users/hkg_2424",
+    badge: "3-Star / Global Rank 179",
   },
 ]
 
 // ---------- SCROLL BACKDROP ----------
-// One fixed background "scene" per section. As you scroll, the two
-// scenes nearest the viewport cross-fade (opacity only, no movement)
-// so the background reads like a video. Order must match the order
-// the sections appear in the page.
 export const backdropScenes = [
   { id: "home", theme: "scene-home" },
   { id: "about", theme: "scene-about" },
   { id: "skills", theme: "scene-skills" },
   { id: "projects", theme: "scene-projects" },
   { id: "experience", theme: "scene-experience" },
+  { id: "achievements", theme: "scene-achievements" },
   { id: "coding-profiles", theme: "scene-coding" },
   { id: "contact", theme: "scene-contact" },
 ]
 
 // ---------- SOCIAL LINKS ----------
-// Order matters: the first entry becomes the primary button in
-// the Contact section.
 export const socials = [
   { platform: "LinkedIn", url: "https://www.linkedin.com/in/harshkumar-gupta-98b452250/" },
   { platform: "GitHub", url: "https://github.com/hkg-2424" },
@@ -266,7 +324,7 @@ export const socials = [
 
 // ---------- CONTACT COPY ----------
 export const contact = {
-  text: "I'm currently open to software internships, full-stack collaboration, and machine learning / AI roles. The fastest way to reach me is LinkedIn.",
+  text: "I am actively seeking software engineering internships, research fellowships, and full-stack/ML collaborations. Whether you want to talk about distributed systems, VLMs, or competitive programming, feel free to reach out!",
 }
 
 // ---------- NAVBAR LINKS ----------
@@ -275,6 +333,7 @@ export const navLinks = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Coding Profiles", href: "#coding-profiles" },
+  { label: "Achievements", href: "#achievements" },
+  { label: "CP Stats", href: "#coding-profiles" },
   { label: "Contact", href: "#contact" },
 ]

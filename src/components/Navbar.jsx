@@ -47,8 +47,8 @@ export default function Navbar() {
         <nav className="nav-inner" ref={navRef}>
           <a href="#home" className="brand" onClick={() => setOpen(false)}>
             <span className="brand-mark">{initials}</span>
-            {profile.name.split(' ')[0]}
-            <span className="brand-role">Competitive Programmer</span>
+            <span className="brand-name">{profile.name.split(' ')[0]}</span>
+            <span className="brand-role">M.Tech CSE · IIT (ISM)</span>
           </a>
 
           <div className="nav-right">
@@ -64,6 +64,18 @@ export default function Navbar() {
                   </a>
                 </li>
               ))}
+              <li className="mobile-resume-li">
+                <a
+                  href={profile.resumeFile}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mobile-nav-cta"
+                  download="Harshkumar_Gupta_Resume.pdf"
+                  onClick={() => setOpen(false)}
+                >
+                  <Icon name="download" size={15} /> Download Résumé
+                </a>
+              </li>
             </ul>
 
             <a
@@ -71,8 +83,9 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               className="nav-cta"
+              download="Harshkumar_Gupta_Resume.pdf"
             >
-              <Icon name="resume" size={15} /> Résumé
+              <Icon name="download" size={15} /> Résumé
             </a>
 
             <button

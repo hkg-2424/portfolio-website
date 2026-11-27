@@ -4,6 +4,7 @@ import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
 import Experience from './components/Experience.jsx'
+import Achievements from './components/Achievements.jsx'
 import CompetitiveProfiles from './components/CompetitiveProfiles.jsx'
 import Contact from './components/Contact.jsx'
 import BackToTop from './components/BackToTop.jsx'
@@ -26,6 +27,7 @@ export default function App() {
         <Skills />
         <Projects />
         <Experience />
+        <Achievements />
         <CompetitiveProfiles profiles={cpProfiles} />
         <Contact />
       </main>
@@ -33,7 +35,7 @@ export default function App() {
       <footer className="footer">
         <span>© {new Date().getFullYear()} Harshkumar Gupta</span>
         <span className="footer-built">
-          Built with React, deployed on GitHub Pages
+          Dual Degree CSE & Petroleum · IIT (ISM) Dhanbad
           <span className="footer-heart">♥</span>
         </span>
       </footer>
